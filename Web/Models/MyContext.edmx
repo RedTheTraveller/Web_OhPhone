@@ -1,0 +1,970 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="OhPhoneModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="account_id" />
+          </Key>
+          <Property Name="account_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="account_first_name" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="account_last_name" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="account_email" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="account_gender" Type="bit" Nullable="false" />
+          <Property Name="account_date" Type="datetime" Nullable="false" />
+          <Property Name="account_password" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="role_id" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Blog">
+          <Key>
+            <PropertyRef Name="blog_id" />
+          </Key>
+          <Property Name="blog_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="blog_name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="blog_author" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="blog_image" Type="text" Nullable="false" />
+          <Property Name="blog_link" Type="ntext" Nullable="false" />
+          <Property Name="blog_time" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Cart">
+          <Key>
+            <PropertyRef Name="account_id" />
+          </Key>
+          <Property Name="account_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="variant_id" Type="int" />
+          <Property Name="cart_count" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Company">
+          <Key>
+            <PropertyRef Name="company_id" />
+          </Key>
+          <Property Name="company_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="company_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="company_desc" Type="nvarchar" MaxLength="1000" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Detail">
+          <Key>
+            <PropertyRef Name="detail_id" />
+          </Key>
+          <Property Name="detail_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_id" Type="int" />
+          <Property Name="variant_id" Type="int" />
+          <Property Name="detail_name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="detail_count" Type="int" Nullable="false" />
+          <Property Name="detail_total_price" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Hotline">
+          <Key>
+            <PropertyRef Name="hotline_id" />
+          </Key>
+          <Property Name="hotline_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="account_id" Type="int" />
+          <Property Name="hotline_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="hotline_address" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="hotline_phonenumber" Type="int" Nullable="false" />
+          <Property Name="hotline_default" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Order_">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="account_id" Type="int" />
+          <Property Name="hotline_id" Type="int" />
+          <Property Name="order_buy_time" Type="datetime" Nullable="false" />
+          <Property Name="order_rec_time" Type="datetime" Nullable="false" />
+          <Property Name="order_type_pay" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="order_state" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="order_total_price" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Phone">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="phone_chip" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="phone_screen_size" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="phone_front_cam" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="phone_behind_cam" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="phone_battery" Type="int" Nullable="false" />
+          <Property Name="phone_system" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="phone_charging_port" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="phone_sim_card" Type="tinyint" Nullable="false" />
+          <Property Name="phone_nfc" Type="bit" Nullable="false" />
+          <Property Name="phone_ear_phone" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="phone_memory_card" Type="bit" Nullable="false" />
+          <Property Name="phone_desc" Type="ntext" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="company_id" Type="int" />
+          <Property Name="product_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="product_desc" Type="ntext" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Product_Image">
+          <Key>
+            <PropertyRef Name="image_id" />
+          </Key>
+          <Property Name="image_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="product_id" Type="int" />
+          <Property Name="image_link" Type="text" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="tinyint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="role_name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Sale">
+          <Key>
+            <PropertyRef Name="sale_id" />
+          </Key>
+          <Property Name="sale_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="variant_id" Type="int" />
+          <Property Name="sale_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="sale_start" Type="datetime" Nullable="false" />
+          <Property Name="sale_end" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Stock">
+          <Key>
+            <PropertyRef Name="variant_id" />
+          </Key>
+          <Property Name="variant_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="stock_count" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Variant_Phone">
+          <Key>
+            <PropertyRef Name="variant_id" />
+          </Key>
+          <Property Name="variant_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="product_id" Type="int" />
+          <Property Name="variant_ph_ram" Type="int" Nullable="false" />
+          <Property Name="variant_ph_rom" Type="int" Nullable="false" />
+          <Property Name="variant_ph_color" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="variant_ph_org_price" Type="bigint" Nullable="false" />
+          <Property Name="variant_ph_new_price" Type="bigint" Nullable="false" />
+          <Property Name="variant_ph_final_price" Type="bigint" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Cart__variant_id__66603565">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="0..1" />
+          <End Role="Cart" Type="Self.Cart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Cart">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Detail__order_id__6EF57B66">
+          <End Role="Order_" Type="Self.Order_" Multiplicity="0..1" />
+          <End Role="Detail" Type="Self.Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order_">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="Detail">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Detail__variant___6FE99F9F">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="0..1" />
+          <End Role="Detail" Type="Self.Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Detail">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Hotline__account__6383C8BA">
+          <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+          <End Role="Hotline" Type="Self.Hotline" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="account_id" />
+            </Principal>
+            <Dependent Role="Hotline">
+              <PropertyRef Name="account_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Order___account___6C190EBB">
+          <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+          <End Role="Order_" Type="Self.Order_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="account_id" />
+            </Principal>
+            <Dependent Role="Order_">
+              <PropertyRef Name="account_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Order___hotline___6B24EA82">
+          <End Role="Hotline" Type="Self.Hotline" Multiplicity="0..1" />
+          <End Role="Order_" Type="Self.Order_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotline">
+              <PropertyRef Name="hotline_id" />
+            </Principal>
+            <Dependent Role="Order_">
+              <PropertyRef Name="hotline_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phone__product_i__534D60F1">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="Phone" Type="Self.Phone" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="Phone">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Product__company__4D94879B">
+          <End Role="Company" Type="Self.Company" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Company">
+              <PropertyRef Name="company_id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="company_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Product_I__produ__5070F446">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Product_Image" Type="Self.Product_Image" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="Product_Image">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sale__variant_id__74AE54BC">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="0..1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Stock__variant_i__59063A47">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="1" />
+          <End Role="Stock" Type="Self.Stock" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Stock">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Variant_P__produ__5629CD9C">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="Variant_Phone">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Account_Role">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Account" Type="Self.Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="role_id" />
+            </Principal>
+            <Dependent Role="Account">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="OhPhoneModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog" EntityType="Self.Blog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Cart" EntityType="Self.Cart" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Company" EntityType="Self.Company" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Detail" EntityType="Self.Detail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Hotline" EntityType="Self.Hotline" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order_" EntityType="Self.Order_" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Phone" EntityType="Self.Phone" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product_Image" EntityType="Self.Product_Image" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sale" EntityType="Self.Sale" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Stock" EntityType="Self.Stock" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Variant_Phone" EntityType="Self.Variant_Phone" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Cart__variant_id__66603565" Association="Self.FK__Cart__variant_id__66603565">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Cart" EntitySet="Cart" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Detail__order_id__6EF57B66" Association="Self.FK__Detail__order_id__6EF57B66">
+            <End Role="Order_" EntitySet="Order_" />
+            <End Role="Detail" EntitySet="Detail" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Detail__variant___6FE99F9F" Association="Self.FK__Detail__variant___6FE99F9F">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Detail" EntitySet="Detail" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Hotline__account__6383C8BA" Association="Self.FK__Hotline__account__6383C8BA">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Hotline" EntitySet="Hotline" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Order___account___6C190EBB" Association="Self.FK__Order___account___6C190EBB">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Order_" EntitySet="Order_" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Order___hotline___6B24EA82" Association="Self.FK__Order___hotline___6B24EA82">
+            <End Role="Hotline" EntitySet="Hotline" />
+            <End Role="Order_" EntitySet="Order_" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phone__product_i__534D60F1" Association="Self.FK__Phone__product_i__534D60F1">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Phone" EntitySet="Phone" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product__company__4D94879B" Association="Self.FK__Product__company__4D94879B">
+            <End Role="Company" EntitySet="Company" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product_I__produ__5070F446" Association="Self.FK__Product_I__produ__5070F446">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Product_Image" EntitySet="Product_Image" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sale__variant_id__74AE54BC" Association="Self.FK__Sale__variant_id__74AE54BC">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Stock__variant_i__59063A47" Association="Self.FK__Stock__variant_i__59063A47">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Stock" EntitySet="Stock" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Variant_P__produ__5629CD9C" Association="Self.FK__Variant_P__produ__5629CD9C">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Account_Role" Association="Self.FK_Account_Role">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Account" EntitySet="Account" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="OhPhoneModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Blog">
+          <Key>
+            <PropertyRef Name="blog_id" />
+          </Key>
+          <Property Name="blog_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="blog_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="blog_author" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="blog_link" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="blog_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="blog_image" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Cart">
+          <Key>
+            <PropertyRef Name="account_id" />
+          </Key>
+          <Property Name="account_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="variant_id" Type="Int32" />
+          <Property Name="cart_count" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Variant_Phone" Relationship="Self.FK__Cart__variant_id__5EBF139D" FromRole="Cart" ToRole="Variant_Phone" />
+        </EntityType>
+        <EntityType Name="Company">
+          <Key>
+            <PropertyRef Name="company_id" />
+          </Key>
+          <Property Name="company_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="company_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="company_desc" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Products" Relationship="OhPhoneModel.FK__Product__company__71D1E811" FromRole="Company" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Detail">
+          <Key>
+            <PropertyRef Name="detail_id" />
+          </Key>
+          <Property Name="detail_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_id" Type="Int32" />
+          <Property Name="variant_id" Type="Int32" />
+          <Property Name="detail_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="detail_count" Type="Int32" Nullable="false" />
+          <Property Name="detail_total_price" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="Order_" Relationship="Self.FK__Detail__order_id__6754599E" FromRole="Detail" ToRole="Order_" />
+          <NavigationProperty Name="Variant_Phone" Relationship="Self.FK__Detail__variant___68487DD7" FromRole="Detail" ToRole="Variant_Phone" />
+        </EntityType>
+        <EntityType Name="Hotline">
+          <Key>
+            <PropertyRef Name="hotline_id" />
+          </Key>
+          <Property Name="hotline_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="account_id" Type="Int32" />
+          <Property Name="hotline_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hotline_address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="hotline_phonenumber" Type="Int32" Nullable="false" />
+          <Property Name="hotline_default" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Order_" Relationship="Self.FK__Order___hotline___6383C8BA" FromRole="Hotline" ToRole="Order_" />
+          <NavigationProperty Name="Account" Relationship="OhPhoneModel.FK__Hotline__account__6383C8BA" FromRole="Hotline" ToRole="Account" />
+        </EntityType>
+        <EntityType Name="Order_">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="account_id" Type="Int32" />
+          <Property Name="hotline_id" Type="Int32" />
+          <Property Name="order_buy_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="order_rec_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="order_type_pay" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="order_state" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="order_total_price" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="Details" Relationship="Self.FK__Detail__order_id__6754599E" FromRole="Order_" ToRole="Detail" />
+          <NavigationProperty Name="Hotline" Relationship="Self.FK__Order___hotline___6383C8BA" FromRole="Order_" ToRole="Hotline" />
+          <NavigationProperty Name="Account" Relationship="OhPhoneModel.FK__Order___account___6C190EBB" FromRole="Order_" ToRole="Account" />
+        </EntityType>
+        <EntityType Name="Phone">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="phone_chip" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone_screen_size" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone_front_cam" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone_behind_cam" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone_battery" Type="Int32" Nullable="false" />
+          <Property Name="phone_system" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone_charging_port" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone_sim_card" Type="Byte" Nullable="false" />
+          <Property Name="phone_nfc" Type="Boolean" Nullable="false" />
+          <Property Name="phone_ear_phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone_memory_card" Type="Boolean" Nullable="false" />
+          <Property Name="phone_desc" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Product" Relationship="OhPhoneModel.FK__Phone__product_i__74AE54BC" FromRole="Phone" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Sale">
+          <Key>
+            <PropertyRef Name="sale_id" />
+          </Key>
+          <Property Name="sale_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="variant_id" Type="Int32" />
+          <Property Name="sale_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="sale_start" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="sale_end" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Variant_Phone" Relationship="Self.FK__Sale__variant_id__6D0D32F4" FromRole="Sale" ToRole="Variant_Phone" />
+        </EntityType>
+        <EntityType Name="Stock">
+          <Key>
+            <PropertyRef Name="variant_id" />
+          </Key>
+          <Property Name="variant_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="stock_count" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Variant_Phone" Relationship="Self.FK__Stock__variant_i__5629CD9C" FromRole="Stock" ToRole="Variant_Phone" />
+        </EntityType>
+        <EntityType Name="Variant_Phone">
+          <Key>
+            <PropertyRef Name="variant_id" />
+          </Key>
+          <Property Name="variant_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="product_id" Type="Int32" />
+          <Property Name="variant_ph_ram" Type="Int32" Nullable="false" />
+          <Property Name="variant_ph_rom" Type="Int32" Nullable="false" />
+          <Property Name="variant_ph_color" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="variant_ph_org_price" Type="Int64" Nullable="false" />
+          <Property Name="variant_ph_new_price" Type="Int64" Nullable="false" />
+          <Property Name="variant_ph_final_price" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="Carts" Relationship="Self.FK__Cart__variant_id__5EBF139D" FromRole="Variant_Phone" ToRole="Cart" />
+          <NavigationProperty Name="Details" Relationship="Self.FK__Detail__variant___68487DD7" FromRole="Variant_Phone" ToRole="Detail" />
+          <NavigationProperty Name="Sales" Relationship="Self.FK__Sale__variant_id__6D0D32F4" FromRole="Variant_Phone" ToRole="Sale" />
+          <NavigationProperty Name="Stock" Relationship="Self.FK__Stock__variant_i__5629CD9C" FromRole="Variant_Phone" ToRole="Stock" />
+          <NavigationProperty Name="Product" Relationship="OhPhoneModel.FK__Variant_P__produ__778AC167" FromRole="Variant_Phone" ToRole="Product" />
+        </EntityType>
+        <Association Name="FK__Cart__variant_id__5EBF139D">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="0..1" />
+          <End Role="Cart" Type="Self.Cart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Cart">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Detail__order_id__6754599E">
+          <End Role="Order_" Type="Self.Order_" Multiplicity="0..1" />
+          <End Role="Detail" Type="Self.Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order_">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="Detail">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Detail__variant___68487DD7">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="0..1" />
+          <End Role="Detail" Type="Self.Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Detail">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Order___hotline___6383C8BA">
+          <End Role="Hotline" Type="Self.Hotline" Multiplicity="0..1" />
+          <End Role="Order_" Type="Self.Order_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotline">
+              <PropertyRef Name="hotline_id" />
+            </Principal>
+            <Dependent Role="Order_">
+              <PropertyRef Name="hotline_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sale__variant_id__6D0D32F4">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="0..1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Stock__variant_i__5629CD9C">
+          <End Role="Variant_Phone" Type="Self.Variant_Phone" Multiplicity="1" />
+          <End Role="Stock" Type="Self.Stock" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Variant_Phone">
+              <PropertyRef Name="variant_id" />
+            </Principal>
+            <Dependent Role="Stock">
+              <PropertyRef Name="variant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="OhPhoneEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Blogs" EntityType="Self.Blog" />
+          <EntitySet Name="Carts" EntityType="Self.Cart" />
+          <EntitySet Name="Companies" EntityType="Self.Company" />
+          <EntitySet Name="Details" EntityType="Self.Detail" />
+          <EntitySet Name="Hotlines" EntityType="Self.Hotline" />
+          <EntitySet Name="Order_" EntityType="Self.Order_" />
+          <EntitySet Name="Phones" EntityType="Self.Phone" />
+          <EntitySet Name="Sales" EntityType="Self.Sale" />
+          <EntitySet Name="Stocks" EntityType="Self.Stock" />
+          <EntitySet Name="Variant_Phone" EntityType="Self.Variant_Phone" />
+          <AssociationSet Name="FK__Cart__variant_id__5EBF139D" Association="Self.FK__Cart__variant_id__5EBF139D">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Cart" EntitySet="Carts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Detail__order_id__6754599E" Association="Self.FK__Detail__order_id__6754599E">
+            <End Role="Order_" EntitySet="Order_" />
+            <End Role="Detail" EntitySet="Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Detail__variant___68487DD7" Association="Self.FK__Detail__variant___68487DD7">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Detail" EntitySet="Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Order___hotline___6383C8BA" Association="Self.FK__Order___hotline___6383C8BA">
+            <End Role="Hotline" EntitySet="Hotlines" />
+            <End Role="Order_" EntitySet="Order_" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sale__variant_id__6D0D32F4" Association="Self.FK__Sale__variant_id__6D0D32F4">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Sale" EntitySet="Sales" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Stock__variant_i__5629CD9C" Association="Self.FK__Stock__variant_i__5629CD9C">
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+            <End Role="Stock" EntitySet="Stocks" />
+          </AssociationSet>
+          <EntitySet Name="Products" EntityType="OhPhoneModel.Product" />
+          <AssociationSet Name="FK__Product__company__71D1E811" Association="OhPhoneModel.FK__Product__company__71D1E811">
+            <End Role="Company" EntitySet="Companies" />
+            <End Role="Product" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phone__product_i__74AE54BC" Association="OhPhoneModel.FK__Phone__product_i__74AE54BC">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Phone" EntitySet="Phones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Variant_P__produ__778AC167" Association="OhPhoneModel.FK__Variant_P__produ__778AC167">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Variant_Phone" EntitySet="Variant_Phone" />
+          </AssociationSet>
+          <EntitySet Name="Product_Image" EntityType="OhPhoneModel.Product_Image" />
+          <AssociationSet Name="FK__Product_I__produ__5070F446" Association="OhPhoneModel.FK__Product_I__produ__5070F446">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Product_Image" EntitySet="Product_Image" />
+          </AssociationSet>
+          <EntitySet Name="Roles" EntityType="OhPhoneModel.Role" />
+          <EntitySet Name="Accounts" EntityType="OhPhoneModel.Account" />
+          <AssociationSet Name="FK__Hotline__account__6383C8BA" Association="OhPhoneModel.FK__Hotline__account__6383C8BA">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="Hotline" EntitySet="Hotlines" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Order___account___6C190EBB" Association="OhPhoneModel.FK__Order___account___6C190EBB">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="Order_" EntitySet="Order_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Account_Role" Association="OhPhoneModel.FK_Account_Role">
+            <End Role="Role" EntitySet="Roles" />
+            <End Role="Account" EntitySet="Accounts" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="company_id" Type="Int32" />
+          <Property Name="product_name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="product_desc" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Company" Relationship="OhPhoneModel.FK__Product__company__71D1E811" FromRole="Product" ToRole="Company" />
+          <NavigationProperty Name="Phone" Relationship="OhPhoneModel.FK__Phone__product_i__74AE54BC" FromRole="Product" ToRole="Phone" />
+          <NavigationProperty Name="Variant_Phone" Relationship="OhPhoneModel.FK__Variant_P__produ__778AC167" FromRole="Product" ToRole="Variant_Phone" />
+          <NavigationProperty Name="Product_Image" Relationship="OhPhoneModel.FK__Product_I__produ__5070F446" FromRole="Product" ToRole="Product_Image" />
+        </EntityType>
+        <Association Name="FK__Product__company__71D1E811">
+          <End Type="OhPhoneModel.Company" Role="Company" Multiplicity="0..1" />
+          <End Type="OhPhoneModel.Product" Role="Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Company">
+              <PropertyRef Name="company_id" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="company_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phone__product_i__74AE54BC">
+          <End Type="OhPhoneModel.Product" Role="Product" Multiplicity="1" />
+          <End Type="OhPhoneModel.Phone" Role="Phone" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="Phone">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Variant_P__produ__778AC167">
+          <End Type="OhPhoneModel.Product" Role="Product" Multiplicity="0..1" />
+          <End Type="OhPhoneModel.Variant_Phone" Role="Variant_Phone" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="Variant_Phone">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Product_Image">
+          <Key>
+            <PropertyRef Name="image_id" />
+          </Key>
+          <Property Name="image_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="product_id" Type="Int32" />
+          <Property Name="image_link" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Product" Relationship="OhPhoneModel.FK__Product_I__produ__5070F446" FromRole="Product_Image" ToRole="Product" />
+        </EntityType>
+        <Association Name="FK__Product_I__produ__5070F446">
+          <End Type="OhPhoneModel.Product" Role="Product" Multiplicity="0..1" />
+          <End Type="OhPhoneModel.Product_Image" Role="Product_Image" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="Product_Image">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="role_id" />
+          </Key>
+          <Property Name="role_id" Type="Byte" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="role_name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Accounts" Relationship="OhPhoneModel.FK_Account_Role" FromRole="Role" ToRole="Account" />
+        </EntityType>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="account_id" />
+          </Key>
+          <Property Name="account_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="account_first_name" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="account_last_name" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="account_email" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="account_gender" Type="Boolean" Nullable="false" />
+          <Property Name="account_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="account_password" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="role_id" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="Hotlines" Relationship="OhPhoneModel.FK__Hotline__account__6383C8BA" FromRole="Account" ToRole="Hotline" />
+          <NavigationProperty Name="Order_" Relationship="OhPhoneModel.FK__Order___account___6C190EBB" FromRole="Account" ToRole="Order_" />
+          <NavigationProperty Name="Role" Relationship="OhPhoneModel.FK_Account_Role" FromRole="Account" ToRole="Role" />
+        </EntityType>
+        <Association Name="FK__Hotline__account__6383C8BA">
+          <End Type="OhPhoneModel.Account" Role="Account" Multiplicity="0..1" />
+          <End Type="OhPhoneModel.Hotline" Role="Hotline" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="account_id" />
+            </Principal>
+            <Dependent Role="Hotline">
+              <PropertyRef Name="account_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Order___account___6C190EBB">
+          <End Type="OhPhoneModel.Account" Role="Account" Multiplicity="0..1" />
+          <End Type="OhPhoneModel.Order_" Role="Order_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="account_id" />
+            </Principal>
+            <Dependent Role="Order_">
+              <PropertyRef Name="account_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Account_Role">
+          <End Type="OhPhoneModel.Role" Role="Role" Multiplicity="1" />
+          <End Type="OhPhoneModel.Account" Role="Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="role_id" />
+            </Principal>
+            <Dependent Role="Account">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="OhPhoneModelStoreContainer" CdmEntityContainer="OhPhoneEntities">
+          <EntitySetMapping Name="Blogs">
+            <EntityTypeMapping TypeName="OhPhoneModel.Blog">
+              <MappingFragment StoreEntitySet="Blog">
+                <ScalarProperty Name="blog_image" ColumnName="blog_image" />
+                <ScalarProperty Name="blog_id" ColumnName="blog_id" />
+                <ScalarProperty Name="blog_name" ColumnName="blog_name" />
+                <ScalarProperty Name="blog_author" ColumnName="blog_author" />
+                <ScalarProperty Name="blog_link" ColumnName="blog_link" />
+                <ScalarProperty Name="blog_time" ColumnName="blog_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Carts">
+            <EntityTypeMapping TypeName="OhPhoneModel.Cart">
+              <MappingFragment StoreEntitySet="Cart">
+                <ScalarProperty Name="account_id" ColumnName="account_id" />
+                <ScalarProperty Name="variant_id" ColumnName="variant_id" />
+                <ScalarProperty Name="cart_count" ColumnName="cart_count" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Companies">
+            <EntityTypeMapping TypeName="OhPhoneModel.Company">
+              <MappingFragment StoreEntitySet="Company">
+                <ScalarProperty Name="company_id" ColumnName="company_id" />
+                <ScalarProperty Name="company_name" ColumnName="company_name" />
+                <ScalarProperty Name="company_desc" ColumnName="company_desc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Details">
+            <EntityTypeMapping TypeName="OhPhoneModel.Detail">
+              <MappingFragment StoreEntitySet="Detail">
+                <ScalarProperty Name="detail_id" ColumnName="detail_id" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="variant_id" ColumnName="variant_id" />
+                <ScalarProperty Name="detail_name" ColumnName="detail_name" />
+                <ScalarProperty Name="detail_count" ColumnName="detail_count" />
+                <ScalarProperty Name="detail_total_price" ColumnName="detail_total_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Hotlines">
+            <EntityTypeMapping TypeName="OhPhoneModel.Hotline">
+              <MappingFragment StoreEntitySet="Hotline">
+                <ScalarProperty Name="hotline_id" ColumnName="hotline_id" />
+                <ScalarProperty Name="account_id" ColumnName="account_id" />
+                <ScalarProperty Name="hotline_name" ColumnName="hotline_name" />
+                <ScalarProperty Name="hotline_address" ColumnName="hotline_address" />
+                <ScalarProperty Name="hotline_phonenumber" ColumnName="hotline_phonenumber" />
+                <ScalarProperty Name="hotline_default" ColumnName="hotline_default" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order_">
+            <EntityTypeMapping TypeName="OhPhoneModel.Order_">
+              <MappingFragment StoreEntitySet="Order_">
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="account_id" ColumnName="account_id" />
+                <ScalarProperty Name="hotline_id" ColumnName="hotline_id" />
+                <ScalarProperty Name="order_buy_time" ColumnName="order_buy_time" />
+                <ScalarProperty Name="order_rec_time" ColumnName="order_rec_time" />
+                <ScalarProperty Name="order_type_pay" ColumnName="order_type_pay" />
+                <ScalarProperty Name="order_state" ColumnName="order_state" />
+                <ScalarProperty Name="order_total_price" ColumnName="order_total_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Phones">
+            <EntityTypeMapping TypeName="OhPhoneModel.Phone">
+              <MappingFragment StoreEntitySet="Phone">
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="phone_chip" ColumnName="phone_chip" />
+                <ScalarProperty Name="phone_screen_size" ColumnName="phone_screen_size" />
+                <ScalarProperty Name="phone_front_cam" ColumnName="phone_front_cam" />
+                <ScalarProperty Name="phone_behind_cam" ColumnName="phone_behind_cam" />
+                <ScalarProperty Name="phone_battery" ColumnName="phone_battery" />
+                <ScalarProperty Name="phone_system" ColumnName="phone_system" />
+                <ScalarProperty Name="phone_charging_port" ColumnName="phone_charging_port" />
+                <ScalarProperty Name="phone_sim_card" ColumnName="phone_sim_card" />
+                <ScalarProperty Name="phone_nfc" ColumnName="phone_nfc" />
+                <ScalarProperty Name="phone_ear_phone" ColumnName="phone_ear_phone" />
+                <ScalarProperty Name="phone_memory_card" ColumnName="phone_memory_card" />
+                <ScalarProperty Name="phone_desc" ColumnName="phone_desc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sales">
+            <EntityTypeMapping TypeName="OhPhoneModel.Sale">
+              <MappingFragment StoreEntitySet="Sale">
+                <ScalarProperty Name="sale_id" ColumnName="sale_id" />
+                <ScalarProperty Name="variant_id" ColumnName="variant_id" />
+                <ScalarProperty Name="sale_name" ColumnName="sale_name" />
+                <ScalarProperty Name="sale_start" ColumnName="sale_start" />
+                <ScalarProperty Name="sale_end" ColumnName="sale_end" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Stocks">
+            <EntityTypeMapping TypeName="OhPhoneModel.Stock">
+              <MappingFragment StoreEntitySet="Stock">
+                <ScalarProperty Name="variant_id" ColumnName="variant_id" />
+                <ScalarProperty Name="stock_count" ColumnName="stock_count" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Variant_Phone">
+            <EntityTypeMapping TypeName="OhPhoneModel.Variant_Phone">
+              <MappingFragment StoreEntitySet="Variant_Phone">
+                <ScalarProperty Name="variant_id" ColumnName="variant_id" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="variant_ph_ram" ColumnName="variant_ph_ram" />
+                <ScalarProperty Name="variant_ph_rom" ColumnName="variant_ph_rom" />
+                <ScalarProperty Name="variant_ph_color" ColumnName="variant_ph_color" />
+                <ScalarProperty Name="variant_ph_org_price" ColumnName="variant_ph_org_price" />
+                <ScalarProperty Name="variant_ph_new_price" ColumnName="variant_ph_new_price" />
+                <ScalarProperty Name="variant_ph_final_price" ColumnName="variant_ph_final_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="OhPhoneModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="product_desc" ColumnName="product_desc" />
+                <ScalarProperty Name="product_name" ColumnName="product_name" />
+                <ScalarProperty Name="company_id" ColumnName="company_id" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product_Image">
+            <EntityTypeMapping TypeName="OhPhoneModel.Product_Image">
+              <MappingFragment StoreEntitySet="Product_Image">
+                <ScalarProperty Name="image_link" ColumnName="image_link" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="image_id" ColumnName="image_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="OhPhoneModel.Role">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="role_name" ColumnName="role_name" />
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Accounts">
+            <EntityTypeMapping TypeName="OhPhoneModel.Account">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="account_password" ColumnName="account_password" />
+                <ScalarProperty Name="account_date" ColumnName="account_date" />
+                <ScalarProperty Name="account_gender" ColumnName="account_gender" />
+                <ScalarProperty Name="account_email" ColumnName="account_email" />
+                <ScalarProperty Name="account_last_name" ColumnName="account_last_name" />
+                <ScalarProperty Name="account_first_name" ColumnName="account_first_name" />
+                <ScalarProperty Name="account_id" ColumnName="account_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

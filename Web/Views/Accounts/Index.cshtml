@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Web.Models.Account>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.account_first_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.account_last_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.account_email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.account_gender)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.account_date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.account_password)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.account_access)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.account_first_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.account_last_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.account_email)
+        </td>
+        <td>
+            @(item.account_gender ? "Nam" : "Nữ")
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.account_date)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.account_password)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.account_access)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.account_id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.account_id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.account_id })
+        </td>
+    </tr>
+}
+
+</table>

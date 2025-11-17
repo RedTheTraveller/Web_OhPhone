@@ -1,0 +1,45 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+body {
+    background-color: #edfffb;
+}
+
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/*Text*/
+.navbar-custom {
+    background-color: #ffffff; 
+}
+
+.navbar-custom .navbar-brand {
+    color: #20284d; 
+    font-size: 1.5rem;
+}
+
+.navbar-custom .nav-link {
+    color: #20284d; 
+    font-size: 1rem;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #ffca28;
+}
+

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="19c469a20ba346cd9c1d03fd14559477" Name="Diagram1">
+        <EntityTypeShape EntityType="OhPhoneModel.Blog" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Cart" Width="1.5" PointX="7.5" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Company" Width="1.5" PointX="0.75" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Detail" Width="1.5" PointX="10.5" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Hotline" Width="1.5" PointX="6" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Order_" Width="1.5" PointX="8.25" PointY="20.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Phone" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Sale" Width="1.5" PointX="7.5" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Stock" Width="1.5" PointX="7.5" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="OhPhoneModel.Variant_Phone" Width="1.5" PointX="5.25" PointY="9.5" IsExpanded="true" />
+        <AssociationConnector Association="OhPhoneModel.FK__Cart__variant_id__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="OhPhoneModel.FK__Detail__order_id__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="OhPhoneModel.FK__Detail__variant___68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="OhPhoneModel.FK__Order___hotline___6383C8BA" ManuallyRouted="false" />
+        <AssociationConnector Association="OhPhoneModel.FK__Sale__variant_id__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="OhPhoneModel.FK__Stock__variant_i__5629CD9C" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="OhPhoneModel.Product" Width="1.5" PointX="3" PointY="10.875" />
+        <AssociationConnector Association="OhPhoneModel.FK__Product__company__71D1E811" />
+        <AssociationConnector Association="OhPhoneModel.FK__Phone__product_i__74AE54BC" />
+        <AssociationConnector Association="OhPhoneModel.FK__Variant_P__produ__778AC167" />
+        <EntityTypeShape EntityType="OhPhoneModel.Product_Image" Width="1.5" PointX="5.25" PointY="14.25" />
+        <AssociationConnector Association="OhPhoneModel.FK__Product_I__produ__5070F446" />
+        <EntityTypeShape EntityType="OhPhoneModel.Role" Width="1.5" PointX="3.25" PointY="27" />
+        <EntityTypeShape EntityType="OhPhoneModel.Account" Width="1.5" PointX="5.625" PointY="26.375" />
+        <AssociationConnector Association="OhPhoneModel.FK__Hotline__account__6383C8BA" />
+        <AssociationConnector Association="OhPhoneModel.FK__Order___account___6C190EBB" />
+        <AssociationConnector Association="OhPhoneModel.FK_Account_Role" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

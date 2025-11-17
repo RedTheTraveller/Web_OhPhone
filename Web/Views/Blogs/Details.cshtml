@@ -1,0 +1,59 @@
+﻿@model Web.Models.Blog
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Blog</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.blog_name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.blog_name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.blog_author)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.blog_author)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.blog_link)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.blog_link)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.blog_time)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.blog_time)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.blog_image)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.blog_image)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.blog_id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

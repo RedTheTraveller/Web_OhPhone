@@ -1,0 +1,35 @@
+﻿.ss-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #20284d;
+    color: white;
+    padding: 30px 0;
+
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    z-index: 9999;
+}
+
+    .ss-footer.active {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+.footer-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.footer_link {
+    color: #ffffff;
+    text-decoration: none;
+}

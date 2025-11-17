@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Web.Models.Stock>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.stock_count)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Variant_Phone.variant_ph_color)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.stock_count)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Variant_Phone.variant_ph_color)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.variant_id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.variant_id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.variant_id })
+        </td>
+    </tr>
+}
+
+</table>

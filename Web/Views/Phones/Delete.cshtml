@@ -1,0 +1,129 @@
+﻿@model Web.Models.Phone
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Phone</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_chip)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_chip)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_screen_size)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_screen_size)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_front_cam)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_front_cam)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_behind_cam)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_behind_cam)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_battery)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_battery)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_system)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_system)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_charging_port)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_charging_port)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_sim_card)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_sim_card)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_nfc)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_nfc)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_ear_phone)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_ear_phone)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_memory_card)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_memory_card)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.phone_desc)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.phone_desc)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ProductP.product_name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ProductP.product_name)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

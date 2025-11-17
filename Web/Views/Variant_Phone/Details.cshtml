@@ -1,0 +1,83 @@
+﻿@model Web.Models.Variant_Phone
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Variant_Phone</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.variant_ph_ram)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.variant_ph_ram)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.variant_ph_rom)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.variant_ph_rom)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.variant_ph_color)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.variant_ph_color)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.variant_ph_org_price)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.variant_ph_org_price)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.variant_ph_new_price)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.variant_ph_new_price)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.variant_ph_final_price)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.variant_ph_final_price)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Stock.variant_id)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Stock.variant_id)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Product.product_name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Product.product_name)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.variant_id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
